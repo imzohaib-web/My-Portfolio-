@@ -162,7 +162,7 @@ export function HeroSection() {
 
             <motion.h1
               {...itemAnim(0.14)}
-              className="mt-[clamp(8px,1.8svh,14px)] md:mt-[clamp(0.4rem,1svh,1rem)] font-serif md:font-[family-name:var(--font-hero-serif)] font-normal text-[clamp(2.4rem,min(12.3vw,7svh),3rem)] md:text-[clamp(2.2rem,min(9.8vw,6.2svh),3.25rem)] lg:text-[clamp(2.65rem,min(5.8vw,9svh),5.75rem)] leading-[0.97] tracking-[-0.025em] text-[var(--hero-text)]"
+              className="mt-[clamp(8px,1.8svh,14px)] md:mt-[clamp(0.4rem,1svh,1rem)] font-[family-name:var(--font-hero-headline)] font-normal text-[clamp(2.05rem,min(9.5vw,6.8svh),2.75rem)] md:text-[clamp(2.2rem,min(9.2vw,6.2svh),3.1rem)] lg:text-[clamp(2.5rem,min(5.2vw,8.6svh),5.25rem)] leading-[1.03] md:leading-[0.98] tracking-[-0.025em] text-[var(--hero-text)]"
             >
               {HERO_COPY.headlineLines.map((line) => (
                 <span key={line} className="block">

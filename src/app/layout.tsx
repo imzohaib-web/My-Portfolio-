@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Bodoni_Moda,
   Geist,
   Geist_Mono,
   Instrument_Serif,
@@ -45,6 +46,12 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const bodoniModa = Bodoni_Moda({
+  variable: "--font-hero-headline",
+  weight: "400",
+  subsets: ["latin"],
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -64,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable} ${bodoniModa.variable}`}
     >
       <body className="antialiased selection:bg-[#c6f432] selection:text-[#0b0b0c] bg-[#0b0b0c] text-[#ededed]">
         <Navbar />
