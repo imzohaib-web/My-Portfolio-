@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+  Newsreader,
+} from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -22,6 +29,22 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const newsreader = Newsreader({
+  variable: "--font-hero-serif",
+  weight: ["400", "500"],
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-hero-sans",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-hero-mono",
+  subsets: ["latin"],
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -41,7 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`scroll-smooth ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased selection:bg-[#c6f432] selection:text-[#0b0b0c] bg-[#0b0b0c] text-[#ededed]">
         <Navbar />

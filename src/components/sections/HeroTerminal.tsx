@@ -1,102 +1,121 @@
 "use client";
 
-export const HERO_TERMINAL_DATA = {
-  windowTitle: "zohaib — portfolio",
-  commands: [
-    {
-      id: "whoami",
-      command: "whoami",
-      lines: [
-        "Zohaib · Full-Stack Developer",
-        "AI-integrated web applications",
-      ],
-    },
-    {
-      id: "stack",
-      command: "stack",
-      lines: [
-        "React · Next.js · TypeScript",
-        "Node.js · Python · FastAPI",
-      ],
-    },
-    {
-      id: "experience",
-      command: "experience",
-      lines: [
-        "MERN Intern @ EziTech",
-      ],
-    },
-    {
-      id: "building",
-      command: "building",
-      lines: [
-        "FBISE Adaptive Learning Platform",
-        "RAG over the curriculum",
-      ],
-    },
-    {
-      id: "status",
-      command: "status",
-      isStatus: true,
-      lines: [
-        "Open to internships",
-        "AI/full-stack roles",
-      ],
-    },
-  ],
-};
+import { HERO_TERMINAL } from "@/data/hero";
 
 export function HeroTerminal() {
+  const { building, experience, recognition, windowTitle } = HERO_TERMINAL;
+
   return (
-    <div className="relative w-full min-w-0 rounded-xl border border-white/[0.08] bg-[#131315] overflow-hidden">
-      <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/[0.08] bg-white/[0.02]">
-        <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+    <div
+      data-testid="hero-terminal-card"
+      className="relative w-full max-w-[573px] rounded-[22px] border border-[var(--hero-border)] bg-[var(--hero-surface)] backdrop-blur-xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.55)] font-[family-name:var(--font-hero-sans)]"
+    >
+      {/* Window chrome */}
+      <div className="flex items-center justify-between px-5 sm:px-7 py-[clamp(0.65rem,1.4svh,1.1rem)] border-b border-[var(--hero-border)] bg-white/[0.015]">
+        <div className="flex items-center gap-2.5 shrink-0" aria-hidden="true">
+          <span className="h-3 w-3 rounded-full bg-[#e6c24a]" />
+          <span className="h-3 w-3 rounded-full bg-[#59c74c]" />
+          <span className="h-3 w-3 rounded-full bg-[#5d6159]" />
         </div>
-        <span className="text-xs font-mono text-[#8f8f94] tracking-wide truncate select-none">
-          {HERO_TERMINAL_DATA.windowTitle}
+        <span className="font-[family-name:var(--font-hero-mono)] text-[13px] sm:text-[14px] text-[var(--hero-text-subtle)] tracking-normal truncate select-none">
+          {windowTitle}
         </span>
-        <div className="w-8 shrink-0" aria-hidden="true" />
       </div>
 
+      {/* Card body */}
       <div
-        className="p-5 sm:p-6 md:p-7 font-mono text-[13px] md:text-[14px] leading-relaxed space-y-4 select-text overflow-hidden"
+        className="px-5 sm:px-8 py-[clamp(0.85rem,2.1svh,1.75rem)] text-left"
         role="region"
-        aria-label="Terminal hero card"
+        aria-label="Developer profile summary"
       >
-        {HERO_TERMINAL_DATA.commands.map((item) => (
-          <div key={item.id} className="min-w-0">
-            <div className="flex items-baseline gap-2">
-              <span className="text-[#c6f432] font-medium select-none">$</span>
-              <span className="text-white font-medium">{item.command}</span>
-            </div>
-
-            {item.isStatus ? (
-              <div className="mt-1 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#34d399] shrink-0" aria-hidden="true" />
-                <p className="text-[#ededed] font-normal">
-                  <span className="inline">{item.lines[0]}</span>
-                  <span className="inline text-[#8f8f94]"> · </span>
-                  <span className="inline">{item.lines[1]}</span>
-                </p>
-              </div>
-            ) : (
-              <div className="mt-1 text-[#8f8f94]">
-                {item.lines.map((line, idx) => (
-                  <p key={idx} className="break-words">
-                    {line}
-                  </p>
-                ))}
-              </div>
-            )}
+        {/* $ what_im_building */}
+        <div>
+          <div className="flex items-center gap-2 font-[family-name:var(--font-hero-mono)] text-[14px] sm:text-[15px]">
+            <span className="text-[var(--hero-accent)] select-none">$</span>
+            <span className="text-[var(--hero-text-muted)]">{building.command}</span>
           </div>
-        ))}
 
-        <div className="flex items-center gap-2 pt-0.5" aria-hidden="true">
-          <span className="text-[#c6f432] font-medium select-none">$</span>
-          <span className="inline-block w-1.5 h-3.5 bg-[#c6f432] align-middle" />
+          <div className="mt-[clamp(0.45rem,1.1svh,1rem)]">
+            <h2 className="text-[clamp(1rem,min(1.3vw,2.2svh),1.125rem)] font-semibold leading-snug text-white">
+              {building.featured.title}
+            </h2>
+            <p className="mt-0.5 text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] leading-snug text-[var(--hero-text-muted)]">
+              {building.featured.description}
+            </p>
+            <div className="mt-2 flex flex-wrap items-center gap-5 text-[14px] sm:text-[15px] font-medium">
+              <a
+                href={building.featured.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--hero-accent)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent)] rounded-sm"
+              >
+                <span>{building.featured.demoLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={building.featured.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--hero-text)] transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent)] rounded-sm"
+              >
+                <span>{building.featured.codeLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-[clamp(1.125rem,2.5svh,2rem)]">
+            <h3 className="text-[clamp(1rem,min(1.3vw,2.2svh),1.125rem)] font-semibold leading-snug text-white">
+              {building.secondary.title}
+            </h3>
+            <p className="mt-0.5 text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] leading-snug text-[var(--hero-text-muted)]">
+              {building.secondary.description}
+            </p>
+            <p className="mt-0.5 text-[13px] sm:text-[14px] text-[var(--hero-text-subtle)]">
+              {building.secondary.status}
+            </p>
+          </div>
+        </div>
+
+        <div className="my-[clamp(0.65rem,1.6svh,1.5rem)] border-t border-[var(--hero-border)]" />
+
+        {/* $ experience */}
+        <div>
+          <div className="flex items-center gap-2 font-[family-name:var(--font-hero-mono)] text-[14px] sm:text-[15px]">
+            <span className="text-[var(--hero-accent)] select-none">$</span>
+            <span className="text-[var(--hero-text-muted)]">{experience.command}</span>
+          </div>
+
+          <div className="mt-[clamp(0.5rem,1.2svh,1rem)] grid grid-cols-3 gap-3 sm:gap-5">
+            {experience.stats.map((stat) => (
+              <div key={stat.label} className="min-w-0">
+                <div className="font-[family-name:var(--font-hero-serif)] text-[clamp(1.75rem,min(2.8vw,4.5svh),2.625rem)] font-normal leading-none tracking-[-0.02em] text-[var(--hero-accent)]">
+                  {stat.value}
+                </div>
+                <div className="mt-1 text-[13px] sm:text-[14px] leading-snug text-[var(--hero-text-muted)]">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-[clamp(0.55rem,1.4svh,1.15rem)] text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] text-[var(--hero-text-muted)]">
+            {experience.role}
+          </p>
+        </div>
+
+        <div className="my-[clamp(0.65rem,1.6svh,1.5rem)] border-t border-[var(--hero-border)]" />
+
+        {/* $ recognition */}
+        <div>
+          <div className="flex items-center gap-2 font-[family-name:var(--font-hero-mono)] text-[14px] sm:text-[15px]">
+            <span className="text-[var(--hero-accent)] select-none">$</span>
+            <span className="text-[var(--hero-text-muted)]">{recognition.command}</span>
+          </div>
+          <p className="mt-[clamp(0.4rem,1svh,0.85rem)] text-[clamp(0.9rem,min(1.1vw,2svh),1rem)] leading-snug text-[var(--hero-text-muted)]">
+            <strong className="font-semibold text-white">{recognition.highlight}</strong>
+            {recognition.text}
+          </p>
         </div>
       </div>
     </div>

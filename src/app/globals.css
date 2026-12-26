@@ -25,6 +25,17 @@
   --accent: #c6f432;
   --accent-foreground: #0b0b0c;
   --navbar-height: 5rem;
+
+  /* Scoped hero & navbar tokens */
+  --hero-bg: #070906;
+  --hero-surface: rgba(16, 20, 14, 0.72);
+  --hero-nav-bg: rgba(14, 17, 12, 0.78);
+  --hero-accent: #b5f23d;
+  --hero-accent-hover: #c5f75c;
+  --hero-text: #f3f4ef;
+  --hero-text-muted: #b0b4aa;
+  --hero-text-subtle: #8d9288;
+  --hero-border: rgba(255, 255, 255, 0.11);
 }
 
 html {
@@ -76,4 +87,17 @@ body {
 
 .scrollbar-hidden::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes hero-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-hero-marquee {
+  animation: hero-marquee 22s linear infinite;
 }
