@@ -62,18 +62,15 @@ export const HERO_TERMINAL = {
   windowTitle: "zohaib ~/profile",
   building: {
     command: "what_im_building",
-    featured: {
-      title: "CareerPilot AI",
-      description: "AI career mentor and mock-interview coach",
-      demoLabel: "Live demo",
-      demoUrl: "https://career-pilot-ai-lemon-eight.vercel.app/",
-      codeLabel: "View code",
-      codeUrl: "https://github.com/imzohaib-web/CareerPilot-AI",
-    },
-    secondary: {
+    project: {
+      eyebrow: "Final year project · RAG",
       title: "FBISE Adaptive Learning Path",
-      description: "Curriculum-grounded AI learning with RAG.",
-      status: "Final year project • in progress",
+      descriptionLines: [
+        "Personalised, syllabus-grounded",
+        "study paths for Matric students",
+      ],
+      codeLabel: "view code",
+      codeUrl: "https://github.com/imzohaib-web",
     },
   },
   experience: {
@@ -83,7 +80,6 @@ export const HERO_TERMINAL = {
       { value: "15+", label: "projects" },
       { value: "10+", label: "credentials" },
     ],
-    role: "MERN stack developer intern at EziTech",
   },
   recognition: {
     command: "recognition",

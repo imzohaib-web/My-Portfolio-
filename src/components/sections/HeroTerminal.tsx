@@ -36,44 +36,30 @@ export function HeroTerminal() {
           </div>
 
           <div className="mt-[clamp(0.45rem,1.1svh,1rem)]">
-            <h2 className="text-[clamp(1rem,min(1.3vw,2.2svh),1.125rem)] font-semibold leading-snug text-white">
-              {building.featured.title}
-            </h2>
-            <p className="mt-0.5 text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] leading-snug text-[var(--hero-text-muted)]">
-              {building.featured.description}
+            <p className="text-[13px] sm:text-[14px] text-[var(--hero-text-subtle)]">
+              {building.project.eyebrow}
             </p>
-            <div className="mt-2 flex flex-wrap items-center gap-5 text-[14px] sm:text-[15px] font-medium">
+            <h2 className="mt-1.5 text-[clamp(1rem,min(1.3vw,2.2svh),1.125rem)] font-semibold leading-snug text-white">
+              {building.project.title}
+            </h2>
+            <p className="mt-1 text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] leading-snug text-[var(--hero-text-muted)]">
+              {building.project.descriptionLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-5 text-[14px] sm:text-[15px] font-medium">
               <a
-                href={building.featured.demoUrl}
+                href={building.project.codeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[var(--hero-accent)] transition-opacity duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent)] rounded-sm"
               >
-                <span>{building.featured.demoLabel}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href={building.featured.codeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[var(--hero-text)] transition-colors duration-150 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent)] rounded-sm"
-              >
-                <span>{building.featured.codeLabel}</span>
+                <span>{building.project.codeLabel}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
-
-          <div className="mt-[clamp(1.125rem,2.5svh,2rem)]">
-            <h3 className="text-[clamp(1rem,min(1.3vw,2.2svh),1.125rem)] font-semibold leading-snug text-white">
-              {building.secondary.title}
-            </h3>
-            <p className="mt-0.5 text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] leading-snug text-[var(--hero-text-muted)]">
-              {building.secondary.description}
-            </p>
-            <p className="mt-0.5 text-[13px] sm:text-[14px] text-[var(--hero-text-subtle)]">
-              {building.secondary.status}
-            </p>
           </div>
         </div>
 
@@ -98,10 +84,6 @@ export function HeroTerminal() {
               </div>
             ))}
           </div>
-
-          <p className="mt-[clamp(0.55rem,1.4svh,1.15rem)] text-[clamp(0.875rem,min(1.05vw,1.9svh),0.9375rem)] text-[var(--hero-text-muted)]">
-            {experience.role}
-          </p>
         </div>
 
         <div className="my-[clamp(0.65rem,1.6svh,1.5rem)] border-t border-[var(--hero-border)]" />

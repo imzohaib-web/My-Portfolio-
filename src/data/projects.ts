@@ -37,6 +37,8 @@ export type Project = {
   cardImage: string; // compact diagram SVG
   cover: string; // detailed diagram SVG
   image: string; // alias to cover for backwards compatibility
+  featuredImage?: string; // actual product screenshot for featured showcase
+  featuredAlt?: string;
   cardAlt?: string;
   coverAlt?: string;
   gallery?: string[];
@@ -79,9 +81,12 @@ export const projects: Project[] = [
       { value: "27", label: "API endpoints" },
       { value: "162", label: "automated tests" },
     ],
-    cardImage: "/projects/careerpilot-ai/cover-card.svg",
-    cover: "/projects/careerpilot-ai/cover.svg",
-    image: "/projects/careerpilot-ai/cover.svg",
+    cardImage: "/projects/careerpilot-ai/careerpilot-featured-medium.png",
+    cover: "/projects/careerpilot-ai/careerpilot-featured-medium.png",
+    image: "/projects/careerpilot-ai/careerpilot-featured-medium.png",
+    featuredImage: "/projects/careerpilot-ai/careerpilot-featured-medium.png",
+    featuredAlt:
+      "CareerPilot AI dashboard showing career readiness score, resume analysis, and skill gaps",
     cardAlt: "CareerPilot AI pipeline diagram: Resume, Analyzer, Skill Gap, Roadmap",
     coverAlt:
       "CareerPilot AI architecture: Resume parsing, Analyzer, Skill Gap, Roadmap, Mentor, Mock Interview, Dashboard, RAG Advisor",
@@ -133,6 +138,9 @@ export const projects: Project[] = [
     cardImage: "/projects/fbise-adaptive-learning-platform/cover-card.svg",
     cover: "/projects/fbise-adaptive-learning-platform/cover.svg",
     image: "/projects/fbise-adaptive-learning-platform/cover.svg",
+    featuredImage: "/projects/fbise-adaptive-learning-platform/fbise-featured-medium.png",
+    featuredAlt:
+      "FBISE Adaptive Learning Path dashboard with AI tutor prompt, subjects, and mastery progress",
     cardAlt: "FBISE learning pipeline diagram: Textbooks, RAG Tutor, Quiz, Mastery",
     coverAlt:
       "FBISE learning pipeline: Textbooks, RAG Tutor, Adaptive Quiz, Mastery Score, and Student UI",
@@ -211,7 +219,7 @@ export const projects: Project[] = [
     links: {
       // TODO: confirm repo or demo URL
     },
-    featured: true,
+    featured: false,
   },
   {
     slug: "fabric-hub",
@@ -330,9 +338,9 @@ export const projects: Project[] = [
       { value: "Cosine", label: "content matching" },
       { value: "Flask", label: "API backend" },
     ],
-    cardImage: "/projects/hybrid-movie-recommender/cover-card.svg",
-    cover: "/projects/hybrid-movie-recommender/cover.svg",
-    image: "/projects/hybrid-movie-recommender/cover.svg",
+    cardImage: "/projects/hybrid-movie-recommender/Screenshot 2026-05-17 072540.png",
+    cover: "/projects/hybrid-movie-recommender/Screenshot 2026-05-17 072540.png",
+    image: "/projects/hybrid-movie-recommender/Screenshot 2026-05-17 072540.png",
     cardAlt: "Movie Recommender diagram: Cosine, Sentiment, 60/40 Blend, Picks",
     coverAlt:
       "Recommendation pipeline: User ratings, Cosine Similarity, Review Sentiment, 60/40 Blend, Flask API, and Top Picks",
@@ -379,9 +387,12 @@ export const projects: Project[] = [
       { value: "Groq / LLaMA", label: "fast inference" },
       { value: "Pinecone", label: "vector store" },
     ],
-    cardImage: "/projects/ai-job-hunting-agents/cover-card.svg",
-    cover: "/projects/ai-job-hunting-agents/cover.svg",
-    image: "/projects/ai-job-hunting-agents/cover.svg",
+    cardImage: "/projects/ai-job-hunting-agents/cover card.png",
+    cover: "/projects/ai-job-hunting-agents/cover card.png",
+    image: "/projects/ai-job-hunting-agents/cover card.png",
+    featuredImage: "/projects/ai-job-hunting-agents/cover card.png",
+    featuredAlt:
+      "AI Job Hunting Agents interface showing discovered opportunities, match percentages, and skill fit analysis",
     cardAlt: "Job Agents diagram: Resume, Fit Analyzer, Letter, Dispatch",
     coverAlt:
       "Job hunting pipeline: Resume parsing, Skill Fit Analyzer, Cover Letter Agent, and Submission Dispatcher",
@@ -406,7 +417,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/imzohaib-web",
     },
-    featured: false,
+    featured: true,
   },
   {
     // TODO: confirm this project is mine, delete if not

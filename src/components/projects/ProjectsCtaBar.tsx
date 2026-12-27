@@ -30,7 +30,7 @@ export function ProjectsCtaBar({ totalProjects }: ProjectsCtaBarProps) {
         href="/projects"
         className="group/btn inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#c6f432] px-5 text-sm font-semibold text-[#0b0b0c] transition-colors hover:bg-[#b5e028] outline-none focus-visible:ring-2 focus-visible:ring-[#c6f432] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0b0c]"
       >
-        <span>View all projects</span>
+        <span>View All Projects</span>
         <ArrowRight
           size={16}
           aria-hidden="true"
