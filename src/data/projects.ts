@@ -109,7 +109,8 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      // TODO: confirm repo or live URL
+      github: "https://github.com/imzohaib-web/CareerPilot-AI",
+      live: "https://career-pilot-ai-lemon-eight.vercel.app/",
     },
     featured: true,
   },
@@ -168,7 +169,7 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      github: "https://github.com/imzohaib-web",
+      github: "https://github.com/mbilal412/fyp-fbise",
     },
     featured: true,
   },
@@ -415,7 +416,7 @@ export const projects: Project[] = [
       },
     ],
     links: {
-      github: "https://github.com/imzohaib-web",
+      github: "https://github.com/imzohaib-web/Job-hunter-AI",
     },
     featured: true,
   },

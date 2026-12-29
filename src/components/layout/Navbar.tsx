@@ -16,6 +16,10 @@ export function Navbar() {
   const isHomePage = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
+  const [inProjectsMiddle, setInProjectsMiddle] = useState(false);
+  const [nearTop, setNearTop] = useState(false);
+  const [hasFocusWithin, setHasFocusWithin] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
@@ -51,6 +55,52 @@ export function Navbar() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [isHomePage]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isHomePage) return;
+
+    const projectsEl = document.getElementById("projects");
+    if (!projectsEl) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInProjectsMiddle(entry.isIntersecting);
+        if (!entry.isIntersecting) {
+          setNearTop(false);
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+
+    observer.observe(projectsEl);
+    return () => observer.disconnect();
+  }, [isHomePage]);
+
+  useEffect(() => {
+    if (!isDesktop || !inProjectsMiddle) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (e.clientY <= 80) {
+        setNearTop(true);
+      } else if (e.clientY > 120) {
+        setNearTop(false);
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [isDesktop, inProjectsMiddle]);
+
+  const shouldHideNavbar =
+    isHomePage && isDesktop && inProjectsMiddle && !nearTop && !hasFocusWithin && !isOpen;
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
@@ -113,11 +163,29 @@ export function Navbar() {
     <>
       <motion.header
         initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        animate={
+          shouldHideNavbar
+            ? { opacity: 0, y: -96 }
+            : { opacity: 1, y: 0 }
+        }
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.25,
+          ease: "easeOut",
+        }}
+        onFocusCapture={() => setHasFocusWithin(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setHasFocusWithin(false);
+          }
+        }}
         className="pointer-events-none fixed top-[12px] md:top-[16px] left-0 right-0 z-[60] flex justify-center px-4 font-[family-name:var(--font-hero-sans)]"
       >
-        <div className="pointer-events-auto flex h-[64px] w-full max-w-[760px] items-center justify-between rounded-full border border-[var(--hero-border)] bg-[var(--hero-nav-bg)] px-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
+        <div
+          className={cn(
+            "flex h-[64px] w-full max-w-[760px] items-center justify-between rounded-full border border-[var(--hero-border)] bg-[var(--hero-nav-bg)] px-2.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.45)]",
+            shouldHideNavbar ? "pointer-events-none" : "pointer-events-auto"
+          )}
+        >
           <Link
             href="/"
             onClick={(e) => {

@@ -1,15 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import type { Project } from "@/data/projects";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type FeaturedProjectsShowcaseProps = {
   projects: Project[];
@@ -26,20 +29,36 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+const VISUAL_BACKGROUNDS: Record<string, string> = {
+  "careerpilot-ai": "#f5f8ef",
+  "fbise-adaptive-learning-platform":
+    "linear-gradient(180deg, #132b3d 0%, #0f1220 100%)",
+  "ai-job-hunting-agents": "#0f1115",
+};
+
 function ProjectVisual({
   project,
   priority = false,
+  fillHeight = false,
 }: {
   project: Project;
   priority?: boolean;
+  fillHeight?: boolean;
 }) {
   const [imgError, setImgError] = useState(false);
   const src = project.featuredImage || project.cover;
   const alt = project.featuredAlt || project.coverAlt || `${project.title} screenshot`;
+  const frameBackground = VISUAL_BACKGROUNDS[project.slug] ?? "#0b0b0c";
 
   return (
-    <div className="mx-auto w-full max-w-[calc(42vh*2.66)] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#131315] p-1.5 sm:p-2">
-      <div className="relative aspect-[2.66/1] w-full overflow-hidden rounded-xl bg-[#0b0b0c]">
+    <div
+      style={{ background: frameBackground }}
+      className={cn(
+        "w-full overflow-hidden rounded-xl border border-white/[0.08]",
+        fillHeight ? "flex-1 min-h-0" : "relative aspect-[2.66/1]"
+      )}
+    >
+      <div className="relative h-full w-full overflow-hidden">
         {!imgError ? (
           <Image
             src={src}
@@ -62,64 +81,68 @@ function ProjectVisual({
   );
 }
 
-function ProjectDetails({
+function ProjectHeader({
   project,
   isInteractive = true,
 }: {
   project: Project;
   isInteractive?: boolean;
 }) {
-  const liveUrl = project.links?.live || project.links?.demo;
+  const liveUrl =
+    project.slug === "careerpilot-ai"
+      ? project.links?.live || project.links?.demo
+      : undefined;
   const tabIndex = isInteractive ? 0 : -1;
 
   return (
-    <div className="mt-5 flex flex-col gap-3.5">
-      {/* Title, Category & Status */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h3 className="font-serif text-2xl font-normal tracking-tight text-white sm:text-3xl lg:text-[2.15rem] lg:leading-tight">
+    <div className="relative z-10 shrink-0 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+      {/* Top Left: Title, Badges, Status, Short Description, Tech Tags */}
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h3 className="font-serif text-2xl font-normal tracking-tight text-white sm:text-[1.75rem] xl:text-[2rem] xl:leading-tight">
             {project.title}
           </h3>
           <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-[#8f8f94]">
             {project.badge || project.category}
           </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#131315] px-2.5 py-0.5 text-xs text-[#ededed]">
+            <span
+              className={cn(
+                "h-1.5 w-1.5 rounded-full",
+                project.status === "In progress" ? "bg-[#f59e0b]" : "bg-[#c6f432]"
+              )}
+              aria-hidden="true"
+            />
+            <span>{project.status}</span>
+          </span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#131315] px-3 py-1 text-xs text-[#ededed]">
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              project.status === "In progress" ? "bg-[#f59e0b]" : "bg-[#c6f432]"
-            )}
-            aria-hidden="true"
-          />
-          <span>{project.status}</span>
-        </div>
+        <p className="mt-2 max-w-[74ch] text-sm leading-relaxed text-[#b0b4aa] line-clamp-2">
+          {project.summary}
+        </p>
+
+        <ul
+          className="mt-2.5 flex flex-wrap gap-1.5"
+          role="list"
+          aria-label="Technology stack"
+        >
+          {project.tech.slice(0, 7).map((tag) => (
+            <li key={tag}>
+              <span className="inline-flex h-6 items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 text-xs text-[#ededed] select-none">
+                {tag}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Concise Description */}
-      <p className="max-w-[78ch] text-sm leading-relaxed text-[#b0b4aa] sm:text-base line-clamp-2">
-        {project.summary}
-      </p>
-
-      {/* Tech Stack Badges */}
-      <ul className="flex flex-wrap gap-1.5" role="list" aria-label="Technology stack">
-        {project.tech.slice(0, 7).map((tag) => (
-          <li key={tag}>
-            <span className="inline-flex h-6 items-center rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 text-xs text-[#ededed] select-none">
-              {tag}
-            </span>
-          </li>
-        ))}
-      </ul>
-
-      {/* Action Buttons: Case Study, Live Demo, GitHub */}
-      <div className="flex flex-wrap items-center gap-3 pt-1">
+      {/* Top Right on Desktop / Below Tags on Mobile: Action Buttons */}
+      <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:pt-0.5">
         <Link
           href={`/projects/${project.slug}`}
           tabIndex={tabIndex}
           className={cn(
-            "group/cta inline-flex h-9 items-center gap-2 rounded-lg bg-[#c6f432] px-4 text-sm font-semibold text-[#0b0b0c] transition-colors hover:bg-[#b5e028]",
+            "group/cta inline-flex h-9 items-center gap-2 rounded-lg bg-[#c6f432] px-4 text-sm font-semibold text-[#0b0b0c] transition-colors hover:bg-[#b5e028] whitespace-nowrap",
             focusRing
           )}
         >
@@ -139,7 +162,7 @@ function ProjectDetails({
             tabIndex={tabIndex}
             aria-label={`Open ${project.title} live demo`}
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.02] px-3.5 text-sm font-medium text-[#ededed] transition-colors hover:border-white/25 hover:text-white",
+              "inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.02] px-3.5 text-sm font-medium text-[#ededed] transition-colors hover:border-white/25 hover:text-white whitespace-nowrap",
               focusRing
             )}
           >
@@ -156,7 +179,7 @@ function ProjectDetails({
             tabIndex={tabIndex}
             aria-label={`View ${project.title} on GitHub`}
             className={cn(
-              "inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.02] px-3.5 text-sm font-medium text-[#ededed] transition-colors hover:border-white/25 hover:text-white",
+              "inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.1] bg-white/[0.02] px-3.5 text-sm font-medium text-[#ededed] transition-colors hover:border-white/25 hover:text-white whitespace-nowrap",
               focusRing
             )}
           >
@@ -172,137 +195,168 @@ function ProjectDetails({
 export function FeaturedProjectsShowcase({ projects }: FeaturedProjectsShowcaseProps) {
   const shouldReduceMotion = useReducedMotion();
   const pinSectionRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
+  const overlayRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (shouldReduceMotion || projects.length === 0) return;
+  useGSAP(
+    () => {
+      if (shouldReduceMotion || projects.length === 0) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-      const container = pinSectionRef.current;
-      const slides = slideRefs.current.filter((el): el is HTMLDivElement => el !== null);
-      if (!container || slides.length < 2) return;
-
-      // Initialize slides: first visible, rest hidden below
-      slides.forEach((slide, idx) => {
-        gsap.set(slide, {
-          opacity: idx === 0 ? 1 : 0,
-          y: idx === 0 ? 0 : 28,
-        });
-      });
-
-      if (progressBarRef.current) {
-        gsap.set(progressBarRef.current, { scaleX: 0 });
-      }
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          pin: true,
-          pinSpacing: true,
-          start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 2.4)}`,
-          scrub: 0.55,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (progressBarRef.current) {
-              gsap.set(progressBarRef.current, { scaleX: self.progress });
-            }
-            const nextIndex =
-              self.progress < 0.34 ? 0 : self.progress < 0.68 ? 1 : 2;
-            setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
-          },
-        },
-      });
-
-      scrollTriggerRef.current = tl.scrollTrigger ?? null;
-
-      // Hold Slide 1
-      tl.to({}, { duration: 0.25 });
-
-      // Slide 1 -> Slide 2
-      tl.to(slides[0], {
-        opacity: 0,
-        y: -24,
-        duration: 0.35,
-        ease: "power2.inOut",
-      });
-      tl.fromTo(
-        slides[1],
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
-        "<0.12"
-      );
-
-      // Hold Slide 2
-      tl.to({}, { duration: 0.35 });
-
-      // Slide 2 -> Slide 3
-      if (slides[2]) {
-        tl.to(slides[1], {
-          opacity: 0,
-          y: -24,
-          duration: 0.35,
-          ease: "power2.inOut",
-        });
-        tl.fromTo(
-          slides[2],
-          { opacity: 0, y: 28 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
-          "<0.12"
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const container = pinSectionRef.current;
+        const cards = cardRefs.current.filter((el): el is HTMLElement => el !== null);
+        const overlays = overlayRefs.current.filter(
+          (el): el is HTMLDivElement => el !== null
         );
-        // Hold Slide 3
-        tl.to({}, { duration: 0.25 });
-      }
-    });
+        if (!container || cards.length < 2) return;
 
-    return () => {
-      scrollTriggerRef.current = null;
-      mm.revert();
-    };
-  }, [projects.length, shouldReduceMotion]);
+        // First card visible at start; subsequent cards staged offscreen below
+        cards.forEach((card, idx) => {
+          gsap.set(card, {
+            yPercent: idx === 0 ? 0 : 100,
+            y: 0,
+            scale: 1,
+            transformOrigin: "top center",
+          });
+        });
 
-  const scrollToProject = useCallback((index: number) => {
-    const st = scrollTriggerRef.current;
-    if (!st) return;
-    const progressPoints = [0.05, 0.5, 0.9];
-    const targetProgress = progressPoints[index] ?? 0;
-    const targetY = st.start + (st.end - st.start) * targetProgress;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  }, []);
+        overlays.forEach((overlay) => {
+          gsap.set(overlay, { opacity: 0 });
+        });
+
+        if (progressBarRef.current) {
+          gsap.set(progressBarRef.current, { scaleX: 0 });
+        }
+
+        const transitions = cards.length - 1;
+        const snapPoints = cards.map((_, idx) => idx / transitions);
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: container,
+            pin: true,
+            pinSpacing: true,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * transitions)}`,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            snap: {
+              snapTo: snapPoints,
+              duration: { min: 0.15, max: 0.35 },
+              delay: 0.1,
+              inertia: false,
+              ease: "power1.out",
+            },
+            onUpdate: (self) => {
+              if (progressBarRef.current) {
+                gsap.set(progressBarRef.current, { scaleX: self.progress });
+              }
+              const nextIndex = Math.min(
+                cards.length - 1,
+                Math.round(self.progress * transitions)
+              );
+              setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+            },
+          },
+        });
+
+        scrollTriggerRef.current = tl.scrollTrigger ?? null;
+
+        // Build one continuous linear timeline across all card-stack transitions
+        for (let i = 0; i < transitions; i++) {
+          const stepStart = i;
+          // Incoming card slides up from below to cover the current card
+          tl.fromTo(
+            cards[i + 1],
+            { yPercent: 100 },
+            { yPercent: 0, duration: 1, ease: "none" },
+            stepStart
+          );
+
+          // Outgoing card scales down, shifts slightly up so top edge stays visible, and dims via overlay
+          tl.to(
+            cards[i],
+            { scale: 0.94, y: -12, duration: 1, ease: "none" },
+            stepStart
+          );
+
+          if (overlays[i]) {
+            tl.to(
+              overlays[i],
+              { opacity: 0.55, duration: 1, ease: "none" },
+              stepStart
+            );
+          }
+
+          // Any earlier covered card subtly recedes a step further
+          if (i > 0) {
+            tl.to(
+              cards[i - 1],
+              { scale: 0.9, y: -18, duration: 1, ease: "none" },
+              stepStart
+            );
+            if (overlays[i - 1]) {
+              tl.to(
+                overlays[i - 1],
+                { opacity: 0.75, duration: 1, ease: "none" },
+                stepStart
+              );
+            }
+          }
+        }
+      });
+
+      return () => {
+        scrollTriggerRef.current = null;
+        mm.revert();
+      };
+    },
+    { scope: pinSectionRef, dependencies: [projects.length, shouldReduceMotion] }
+  );
+
+  const scrollToProject = useCallback(
+    (index: number) => {
+      const st = scrollTriggerRef.current;
+      if (!st || projects.length <= 1) return;
+      const targetProgress = index / (projects.length - 1);
+      const targetY = st.start + (st.end - st.start) * targetProgress;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    },
+    [projects.length]
+  );
 
   if (projects.length === 0) return null;
 
   return (
     <>
-      {/* Desktop Pinned GSAP ScrollTrigger Showcase */}
+      {/* Desktop Pinned GSAP ScrollTrigger Card Stack */}
       {!shouldReduceMotion && (
         <div
           ref={pinSectionRef}
-          className="hidden lg:flex min-h-screen w-full flex-col justify-center bg-[#0b0b0c] pt-20 pb-8"
+          className="hidden lg:flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0b0b0c] pt-6 pb-6"
         >
-          <Container className="relative z-10">
-            {/* Compact Header with Counter & Progress */}
-            <div className="flex items-end justify-between gap-6">
+          <Container className="relative z-10 flex h-full min-h-0 flex-col">
+            {/* Fixed Header with Counter & Progress */}
+            <div className="shrink-0 flex items-end justify-between gap-6">
               <div>
                 <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#8f8f94]">
                   {"// 01 · PROJECTS"}
                 </p>
                 <h2
                   id="projects-heading"
-                  className="mt-2 font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-normal leading-tight tracking-tight text-white"
+                  className="mt-1.5 font-serif text-[clamp(1.85rem,3vw,2.5rem)] font-normal leading-tight tracking-tight text-white"
                 >
                   Featured Projects
                 </h2>
               </div>
 
-              <div className="flex flex-col items-end gap-2.5">
+              <div className="flex flex-col items-end gap-2">
                 <div className="flex items-center gap-4">
                   <div
                     className="flex items-center gap-1.5"
@@ -356,26 +410,41 @@ export function FeaturedProjectsShowcase({ projects }: FeaturedProjectsShowcaseP
               </div>
             </div>
 
-            <div aria-hidden="true" className="my-5 h-px w-full bg-white/[0.08]" />
+            <div aria-hidden="true" className="my-3 shrink-0 h-px w-full bg-white/[0.08]" />
 
-            {/* Overlapping Grid Stage: Full-Width Visual Top + Details Below */}
-            <div className="grid grid-cols-1">
+            {/* Card Stack Stage */}
+            <div className="relative flex-1 min-h-0 overflow-hidden">
               {projects.map((project, idx) => {
                 const isActive = idx === activeIndex;
                 return (
                   <div
                     key={project.slug}
                     ref={(el) => {
-                      slideRefs.current[idx] = el;
+                      cardRefs.current[idx] = el;
                     }}
                     aria-hidden={!isActive}
+                    inert={!isActive}
+                    style={{ zIndex: idx + 1 }}
                     className={cn(
-                      "col-start-1 row-start-1 will-change-transform",
-                      isActive ? "pointer-events-auto z-10" : "pointer-events-none z-0"
+                      "group/card absolute inset-x-0 top-5 bottom-0 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101012] p-4 xl:p-5 will-change-transform",
+                      isActive ? "pointer-events-auto" : "pointer-events-none"
                     )}
                   >
-                    <ProjectVisual project={project} priority={idx === 0} />
-                    <ProjectDetails project={project} isInteractive={isActive} />
+                    {/* Dimming overlay for covered cards (opacity only) */}
+                    <div
+                      ref={(el) => {
+                        overlayRefs.current[idx] = el;
+                      }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-20 rounded-2xl bg-[#0b0b0c] opacity-0"
+                    />
+
+                    <ProjectHeader project={project} isInteractive={isActive} />
+                    <ProjectVisual
+                      project={project}
+                      priority={idx === 0}
+                      fillHeight
+                    />
                   </div>
                 );
               })}
@@ -412,16 +481,19 @@ export function FeaturedProjectsShowcase({ projects }: FeaturedProjectsShowcaseP
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="flex flex-col"
+                className="group/card flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-[#101012] p-4 sm:p-5"
               >
-                <div className="mb-3 flex items-center justify-between font-mono text-xs text-[#8f8f94]">
+                <div className="flex items-center justify-between font-mono text-xs text-[#8f8f94]">
                   <span className="text-[#c6f432]">
                     {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
                   </span>
                   <span>{project.year || "2026"}</span>
                 </div>
-                <ProjectVisual project={project} priority={idx === 0} />
-                <ProjectDetails project={project} isInteractive />
+                <ProjectHeader project={project} isInteractive />
+                <ProjectVisual
+                  project={project}
+                  priority={idx === 0}
+                />
               </motion.article>
             ))}
           </div>

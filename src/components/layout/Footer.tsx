@@ -12,8 +12,14 @@ export function Footer() {
           </span>
           <p className="text-sm text-[#8f8f94] mt-1">Building intelligent AI-powered systems.</p>
         </div>
-        <div className="text-xs text-[#8f8f94] text-center md:text-right">
-          © {new Date().getFullYear()} Zohaib Umer. All rights reserved.
+        <div className="flex flex-col items-center gap-2 text-xs text-[#8f8f94] md:flex-row md:gap-5 md:text-right">
+          <a
+            href="#contact"
+            className="text-sm text-[#ededed] transition-colors hover:text-[#c6f432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c6f432] rounded-sm"
+          >
+            Contact
+          </a>
+          <span>© {new Date().getFullYear()} Zohaib Umer. All rights reserved.</span>
         </div>
       </Container>
     </footer>
